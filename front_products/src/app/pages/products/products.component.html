@@ -1,0 +1,41 @@
+<h2>Produtos</h2>
+
+<button (click)="logout()">Logout</button>
+
+<h3>Cadastro</h3>
+
+<input [(ngModel)]="name" placeholder="nome">
+<input [(ngModel)]="brand" placeholder="marca">
+<input [(ngModel)]="price" placeholder="valor">
+
+<button (click)="save()">Salvar</button>
+
+<hr>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Nome</th>
+<th>Marca</th>
+<th>Valor</th>
+<th>Ações</th>
+</tr>
+
+<tr *ngFor="let p of products">
+
+<td>{{p.id}}</td>
+<td>{{p.name}}</td>
+<td>{{p.brand}}</td>
+<td>{{p.price}}</td>
+
+<td>
+
+<button (click)="edit(p)">Editar</button>
+<button (click)="delete(p.id)">Excluir</button>
+
+</td>
+
+</tr>
+
+</table>
